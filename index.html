@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta name="x5-orientation" content="portrait">
+  <meta name="x5-fullscreen" content="true">
+  <meta name="x5-page-mode" content="app">
+  <meta name="theme-color" content="#0d1b2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="一个可直接部署的移动端 H5 动态图片静态页面示例。">
+  <title>H5 动态视觉页</title>
+  <link rel="preload" href="./assets/images/animated-scene.svg" as="image" type="image/svg+xml" fetchpriority="high">
+  <link rel="preload" href="./css/styles.css" as="style">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar" aria-label="页面顶部">
+      <a class="brand" href="./" aria-label="H5 动态视觉页首页">H5 Motion</a>
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="切换动效强度">
+        <span class="sound-toggle__dot" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <main class="hero" id="mainContent">
+      <section class="hero__copy" aria-labelledby="pageTitle">
+        <p class="eyebrow">Mobile Web Experience</p>
+        <h1 id="pageTitle">流动视觉，轻量抵达</h1>
+        <p class="hero__text">首屏加载一张自带 SVG 动画的图片资源，配合 CSS 与 JavaScript 做入场、预加载和移动端触控响应。</p>
+        <div class="hero__actions" aria-label="页面操作">
+          <a class="primary-action" href="#showcase">查看资源</a>
+          <button class="ghost-action" type="button" data-scroll-target="details">运行状态</button>
+        </div>
+      </section>
+
+      <section class="visual-stage" aria-label="动态图片展示">
+        <div class="visual-stage__frame" data-tilt-frame>
+          <img
+            class="dynamic-image"
+            src="./assets/images/animated-scene.svg"
+            alt="由流光、山形和波纹组成的动态视觉图片"
+            width="1080"
+            height="1350"
+            decoding="async"
+            fetchpriority="high"
+          >
+          <div class="image-loader" aria-live="polite">Loading</div>
+        </div>
+      </section>
+    </main>
+
+    <section class="status-band" id="details" aria-label="运行状态">
+      <div class="status-item">
+        <strong>HTML5</strong>
+        <span>基础 meta 与移动端 WebView 配置</span>
+      </div>
+      <div class="status-item">
+        <strong>CSS3</strong>
+        <span>响应式布局、入场过渡与降级动画</span>
+      </div>
+      <div class="status-item">
+        <strong>JavaScript</strong>
+        <span>图片预加载、懒加载和触控响应</span>
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase" aria-label="资源预览">
+      <article class="resource-card">
+        <img src="./assets/images/animated-scene.svg" alt="动态图片资源缩略图" loading="lazy" decoding="async" width="320" height="400">
+        <div>
+          <h2>动画图片</h2>
+          <p>SVG 文件内置轻量动画，兼容 Chrome、Safari 与微信内置浏览器。</p>
+        </div>
+      </article>
+      <article class="resource-card">
+        <img data-src="./assets/images/lazy-detail.svg" alt="懒加载资源缩略图" loading="lazy" decoding="async" width="320" height="400">
+        <div>
+          <h2>懒加载图</h2>
+          <p>非首屏资源延后请求，减少首次渲染负担。</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <noscript>
+    <style>.image-loader{display:none}.dynamic-image{opacity:1}</style>
+  </noscript>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
